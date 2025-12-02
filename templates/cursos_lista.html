@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Cursos{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Cursos</h1>
+  <a href="{{ url_for('nuevo_curso') }}" class="btn btn-success">Nuevo Curso</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Código</th>
+      <th>Paralelo</th>
+      <th>Periodo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in cursos %}
+    <tr>
+      <td>{{ c.cod_curso }}</td>
+      <td>{{ c.paralelo }}</td>
+      <td>{{ c.periodo }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="text-center">No hay cursos registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

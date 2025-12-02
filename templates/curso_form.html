@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ accion }} Curso{% endblock %}
+{% block content %}
+<h1>{{ accion }} Curso</h1>
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">Código de Curso</label>
+    <input type="text" class="form-control" name="cod_curso" required>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Paralelo</label>
+    <input type="text" class="form-control" name="paralelo" required>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Periodo Académico</label>
+    <input type="text" class="form-control" name="periodo" placeholder="2025-I" required>
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('lista_cursos') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

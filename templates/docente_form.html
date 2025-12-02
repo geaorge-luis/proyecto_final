@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ accion }} Docente{% endblock %}
+{% block content %}
+<h1>{{ accion }} Docente</h1>
+<form method="post" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">CI</label>
+    <input type="text" class="form-control" name="ci" required>
+  </div>
+  <div class="col-md-8">
+    <label class="form-label">Nombre Completo</label>
+    <input type="text" class="form-control" name="nombre" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Especialidad</label>
+    <input type="text" class="form-control" name="especialidad">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Email</label>
+    <input type="email" class="form-control" name="email">
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('lista_docentes') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

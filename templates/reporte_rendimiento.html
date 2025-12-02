@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Reporte de Rendimiento{% endblock %}
+{% block content %}
+<h1>Reporte de Rendimiento Académico</h1>
+<p>Promedio general de notas por estudiante, de acuerdo al proceso 4.0 (Reportes y Consultas) definido en el capítulo III.</p>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>CI</th>
+      <th>Estudiante</th>
+      <th>Promedio</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for est, promedio in resultados %}
+    <tr>
+      <td>{{ est.ci }}</td>
+      <td>{{ est.nombre }}</td>
+      <td>{{ '%.2f'|format(promedio) }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="text-center">No hay datos suficientes para el reporte.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

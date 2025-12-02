@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Gestión de Inscripciones{% endblock %}
+{% block content %}
+<h1>Gestión de Inscripciones</h1>
+<form method="post" class="row g-3 mb-4">
+  <div class="col-md-5">
+    <label class="form-label">Estudiante</label>
+    <select name="ci_est" class="form-select" required>
+      <option value="">Seleccione...</option>
+      {% for e in estudiantes %}
+      <option value="{{ e.ci }}">{{ e.ci }} - {{ e.nombre }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-5">
+    <label class="form-label">Curso</label>
+    <select name="cod_curso" class="form-select" required>
+      <option value="">Seleccione...</option>
+      {% for c in cursos %}
+      <option value="{{ c.cod_curso }}">{{ c.cod_curso }} - {{ c.paralelo }} - {{ c.periodo }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2 d-flex align-items-end">
+    <button type="submit" class="btn btn-primary w-100">Inscribir</button>
+  </div>
+</form>
+
+<h4>Inscripciones Registradas</h4>
+<table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Estudiante</th>
+      <th>Curso</th>
+      <th>Paralelo</th>
+      <th>Periodo</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ins in inscripciones %}
+    <tr>
+      <td>{{ ins.estudiante.nombre }}</td>
+      <td>{{ ins.curso.cod_curso }}</td>
+      <td>{{ ins.curso.paralelo }}</td>
+      <td>{{ ins.curso.periodo }}</td>
+      <td>{{ ins.fecha.strftime('%d/%m/%Y') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="text-center">No hay inscripciones registradas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

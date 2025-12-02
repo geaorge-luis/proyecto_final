@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{{ accion }} Estudiante{% endblock %}
+{% block content %}
+<h1>{{ accion }} Estudiante</h1>
+<form method="post" class="row g-3">
+  {% if accion == 'Nuevo' %}
+  <div class="col-md-4">
+    <label class="form-label">CI</label>
+    <input type="text" class="form-control" name="ci" required>
+  </div>
+  {% endif %}
+  <div class="col-md-6">
+    <label class="form-label">Nombre Completo</label>
+    <input type="text" class="form-control" name="nombre" value="{{ estudiante.nombre if estudiante }}" required>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Email</label>
+    <input type="email" class="form-control" name="email" value="{{ estudiante.email if estudiante }}" required>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Teléfono</label>
+    <input type="text" class="form-control" name="telefono" value="{{ estudiante.telefono if estudiante }}">
+  </div>
+  <div class="col-md-8">
+    <label class="form-label">Dirección</label>
+    <input type="text" class="form-control" name="direccion" value="{{ estudiante.direccion if estudiante }}">
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{{ url_for('lista_estudiantes') }}" class="btn btn-secondary">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

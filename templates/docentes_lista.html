@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Docentes{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Docentes</h1>
+  <a href="{{ url_for('nuevo_docente') }}" class="btn btn-success">Nuevo Docente</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>CI</th>
+      <th>Nombre</th>
+      <th>Especialidad</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in docentes %}
+    <tr>
+      <td>{{ d.ci }}</td>
+      <td>{{ d.nombre }}</td>
+      <td>{{ d.especialidad }}</td>
+      <td>{{ d.email }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center">No hay docentes registrados.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

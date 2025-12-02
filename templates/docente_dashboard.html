@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Panel Docente{% endblock %}
+{% block content %}
+<h1 class="mb-4">Panel del Docente</h1>
+<p>En este panel el docente puede ver sus asignaciones y acceder al módulo de registro de notas.</p>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Materia</th>
+      <th>Periodo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in asignaciones %}
+    <tr>
+      <td>{{ a.materia.cod_materia }} - {{ a.materia.nombre }}</td>
+      <td>{{ a.periodo }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2" class="text-center">No tiene materias asignadas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

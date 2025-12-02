@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Panel Administrador{% endblock %}
+{% block content %}
+<h1 class="mb-4">Panel del Administrador</h1>
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card text-bg-primary mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Estudiantes</h5>
+        <p class="card-text display-6">{{ total_est }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Docentes</h5>
+        <p class="card-text display-6">{{ total_doc }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-warning mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Materias</h5>
+        <p class="card-text display-6">{{ total_mat }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-info mb-3 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Inscripciones</h5>
+        <p class="card-text display-6">{{ total_insc }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="mt-3">Desde este panel puede gestionar estudiantes, docentes, materias, cursos, inscripciones y reportes, de acuerdo a los procesos definidos en el capítulo III (gestión de estudiantes, gestión académica, administración docente y reportes).</p>
+{% endblock %}

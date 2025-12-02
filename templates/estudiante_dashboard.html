@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Panel Estudiante{% endblock %}
+{% block content %}
+<h1 class="mb-4">Panel del Estudiante</h1>
+<h4>Mis Inscripciones</h4>
+<table class="table table-sm table-bordered">
+  <thead>
+    <tr>
+      <th>Curso</th>
+      <th>Paralelo</th>
+      <th>Periodo</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for ins in inscripciones %}
+    <tr>
+      <td>{{ ins.curso.cod_curso }}</td>
+      <td>{{ ins.curso.paralelo }}</td>
+      <td>{{ ins.curso.periodo }}</td>
+      <td>{{ ins.fecha.strftime('%d/%m/%Y') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center">No cuenta con inscripciones registradas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h4 class="mt-4">Mis Notas recientes</h4>
+<table class="table table-sm table-striped">
+  <thead>
+    <tr>
+      <th>Materia</th>
+      <th>Bimestre</th>
+      <th>Nota</th>
+      <th>Fecha</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for n in notas %}
+    <tr>
+      <td>{{ n.materia.cod_materia }} - {{ n.materia.nombre }}</td>
+      <td>{{ n.bimestre }}</td>
+      <td>{{ n.nota }}</td>
+      <td>{{ n.fecha.strftime('%d/%m/%Y') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center">No tiene notas registradas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

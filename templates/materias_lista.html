@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Materias{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>Materias</h1>
+  <a href="{{ url_for('nueva_materia') }}" class="btn btn-success">Nueva Materia</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Código</th>
+      <th>Nombre</th>
+      <th>Créditos</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in materias %}
+    <tr>
+      <td>{{ m.cod_materia }}</td>
+      <td>{{ m.nombre }}</td>
+      <td>{{ m.creditos }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="text-center">No hay materias registradas.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
